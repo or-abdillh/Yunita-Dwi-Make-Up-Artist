@@ -8,7 +8,7 @@ const portfolioItems = [
   {
     title: 'Traditional Banjarese Bride',
     category: 'Wedding',
-    image: 'https://images.unsplash.com/photo-1610030469668-93535c17b6b3?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=800&auto=format&fit=crop',
     description: 'Riasan pengantin tradisional Banjar dengan aksen emas berpadu dewy makeup yang tahan lama.'
   },
   {
