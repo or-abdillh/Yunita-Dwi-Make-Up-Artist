@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #D4AF37;
+  --color-brand-beige: #F7E7CE;
+  --color-brand-charcoal: #1A1A1A;
+  --color-brand-surface: #F9F6F0;
+  --color-brand-sand: #E5DED0;
+  --color-brand-success: #2D5A27;
+  --color-brand-error: #A52A2A;
+
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --spacing-section: 120px;
+  --radius-brand: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: var(--color-brand-beige);
+    color: var(--color-brand-charcoal);
+  }
+
+  /* Hide default cursor on desktop for custom cursor experience */
+  @media (min-width: 1024px) {
+    body {
+      cursor: none;
+    }
+    a, button, select, input, textarea, [role="button"] {
+      cursor: none;
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-sand);
+  border-radius: var(--radius-brand);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold);
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  100% {
+    left: 125%;
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.13);
+  transform: rotate(30deg);
+  transition: none;
+}
+
+.animate-shimmer:hover::after {
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+/* Custom Cursor Styles */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-brand-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, transform 0.05s linear;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-brand-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, transform 0.1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.custom-cursor-hover {
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  border: 1.5px solid var(--color-brand-gold);
+}
+
+.custom-cursor-ring-hover {
+  width: 60px;
+  height: 60px;
+  border-color: var(--color-brand-charcoal);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* Reveal Animations */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-text.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glassmorphism Navigation */
+.nav-glassmorphism {
+  background-color: rgba(247, 231, 206, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 222, 208, 0.4);
+}
+
+.nav-glassmorphism-dark {
+  background-color: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 222, 208, 0.1);
+}
